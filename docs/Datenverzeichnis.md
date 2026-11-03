@@ -13,7 +13,7 @@ Von den 84 Tabellen nutzt das Projekt vier. Alle hängen über `SO.QBID` (Stando
 | Tabelle | Zeilen | Rolle | Status |
 |---|---|---|---|
 | `QS.Qualitätsindikator` | 417.799 (roh) | Quelle der Zielgröße | bereinigt (Schritt 1 und 2) |
-| `SO` | 2.310 | Stammtabelle, eine Zeile je Standort, Basis für den späteren Merge | offen |
+| `SO` | 2.310 | Stammtabelle, eine Zeile je Standort, Basis für den späteren Merge | Merkmale aufbereitet (Schritt 3) |
 | `QS.Fortbildung` | 2.310 | Fortbildungsquote | offen |
 | `SO.Personalliste` | 78.637 | Ärzte und Pflegekräfte pro Bett | offen |
 
@@ -90,3 +90,21 @@ Kennzahlen: 1.416 belastbar, Label 1 bei 704 Häusern, Label 0 bei 712.
 - Von 2.310 Standorten haben 489 keine bewertbaren QI und damit keine Zielgröße (1.821 haben sie).
 - Weitere Probleme bei `SO` (Betten = 0, fehlende Trägerangaben, Dezimalkomma bei Koordinaten) und der
   Personalliste sind erkannt, aber noch nicht bereinigt.
+
+## 6. Merkmaltabelle `merkmale_so.csv`
+
+Entsteht in Schritt 3 (`03_merkmale_so.py`), eine Zeile je Standort mit nur den gewählten Merkmalen.
+Ablage: `data/processed/merkmale_so.csv` (nicht im Repo). 2310 Zeilen.
+
+| Spalte | Bedeutung | Typ | Kommentar |
+|---|---|---|---|
+| `SO.QBID` | Standort-ID (eindeutig)| Text | Schlüssel zu allen anderen Tabellen |
+| `betten` | Anzahl Betten pro Standort | Integer | 97 Standorte haben 0 Betten |
+| `uni` | Uniklinik Ja=1 Nein=0 | 0/1 | 111 Ja, 2.199 Nein |
+| `betten_gueltig` | Betten größer als 0 | True/False | Markiert die 97 Nullwerte, damit sie schnell filterbar sind |
+| `traeger_art` | Träger: privat / freigemeinnützig / öffentlich | Text | 30 Standorte ohne Angabe (leer). "Kirchlich" steckt in freigemeinnützig |
+| `bundesland` | zugehöriges Bundesland des Standorts | Text | 16 Werte
+| `kreis` | Kreis des Standorts, mit Zusatz in Klammern | Text | z. B. "Ostholstein (Kreis)" |
+| `stadt_land` | Stadt oder Land | Text | Aus dem Klammerzusatz bei `kreis` abgeleitet: Kreisfreie Stadt und Stadtkreis = Stadt (753), Landkreis und Kreis = Land (1.557) |
+| `latitude` | Breitengrad | Zahl | Aus Dezimalkomma umgewandelt, alle in Deutschland |
+| `longitude` | Längengrad | Zahl | wie `latitude` |

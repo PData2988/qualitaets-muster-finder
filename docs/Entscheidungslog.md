@@ -94,6 +94,43 @@ Das ist eine Annahme und nicht belegt.
 
 ---
 
+## E10: Betten = 0 markieren statt ändern (03.11.2026)
+
+**Entscheidung:** Standorte mit 0 Betten bleiben unverändert in der Tabelle. Die Spalte `betten_gueltig`
+(Betten größer als 0) markiert sie.
+**Wirkung:** 97 Standorte haben 0 Betten, bei 7 davon gibt es stationäre Fälle (`SO.FZ.Voll` größer als 0).
+**Begründung:** Aus den Daten ist nicht erkennbar, ob die 0 stimmt oder eine fehlende Angabe ist. Löschen oder
+Ersetzen würde das stillschweigend verändern. Für die späteren Merkmale pro Bett (Ärzte, Pflegekräfte) ist bei
+diesen Standorten keine Berechnung möglich.
+**Offen:** Ausschließen oder getrennt behandeln (bleibt unter "Offene Entscheidungen").
+
+## E11: Stadt/Land aus dem Kreis ableiten (03.11.2026)
+
+**Entscheidung:** `stadt_land` wird aus dem Klammerzusatz bei `SO.Kreis` abgeleitet. Kreisfreie Stadt und
+Stadtkreis gelten als Stadt, Landkreis und Kreis als Land. Bei Namen mit zwei Klammern zählt nur die letzte.
+**Wirkung:** 753 Standorte Stadt, 1.557 Standorte Land, alle 2.310 zugeordnet.
+**Begründung:** Die Aufgabe nennt "Region (Stadt/Land oder Bundesland)". In `SO` gibt es keine fertige
+Stadt/Land-Spalte, der Klammerzusatz ist bei allen Standorten vorhanden.
+**Einschränkung:** Grobe Einteilung. Ein Haus in einer Stadt innerhalb eines Landkreises zählt als Land.
+**Alternative:** `SO.Kreis.Einwohnerzahl` als Maß für die Größe der Region (vollständig vorhanden).
+
+## E12: Fehlende Trägerangaben bleiben leer (03.11.2026)
+
+**Entscheidung:** Bei `traeger_art` werden fehlende Werte nicht ersetzt oder erfunden.
+**Wirkung:** 30 Standorte ohne Angabe. Vorhandene Werte: öffentlich 863, freigemeinnützig 767, privat 650.
+**Begründung:** Ein erfundener Wert wie "unbekannt" oder eine Schätzung wäre eine Festlegung, die ohne
+Rücksprache im Team nicht getroffen werden soll. "Kirchlich" ist nicht getrennt, es steckt in freigemeinnützig.
+**Offen:** Als eigene Kategorie "unbekannt" führen oder ausschließen. Muss vor der Analyse und dem Modell
+entschieden sein (bleibt unter "Offene Entscheidungen").
+
+## E13: Koordinaten von Dezimalkomma auf Punkt umwandeln (03.11.2026)
+
+**Entscheidung:** In `SO.Latitude` und `SO.Longitude` wird das Komma durch einen Punkt ersetzt, danach
+Umwandlung in Zahlen.
+**Wirkung:** Betrifft alle 2.310 Standorte. Kontrolle: Alle Koordinaten liegen in Deutschland
+(Breite 47 bis 55,1, Länge 5,5 bis 15,5).
+**Begründung:** Mit Komma bleiben die Werte Text und lassen sich nicht für eine Karte oder Berechnungen nutzen.
+
 ## Offene Entscheidungen
 
 | Thema | Frage |
