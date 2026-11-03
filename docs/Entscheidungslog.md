@@ -131,6 +131,34 @@ Umwandlung in Zahlen.
 (Breite 47 bis 55,1, Länge 5,5 bis 15,5).
 **Begründung:** Mit Komma bleiben die Werte Text und lassen sich nicht für eine Karte oder Berechnungen nutzen.
 
+## E14: Teilen durch 0 ergibt "leer", nicht 0 % (03.11.2026)
+
+**Entscheidung:** Quoten, deren Nenner 0 ist, bleiben leer (NaN) und werden nicht auf 0 gesetzt.
+**Begründung:** Ein Haus ohne Nenner hat keine Quote von 0 %, sondern gar keine. Eine 0 würde "alle durchgefallen" bedeuten.
+**Wirkung:** Bei der Fortbildung sind 185 Häuser leer (siehe E15).
+
+## E15: Fortbildungs-Feature = Quote der Nachweispflichtigen + Flag (03.11.2026)
+
+**Entscheidung:** Feature ist `fb_quote_nachweis` = erbracht / nachweispflichtige (leer bei Nenner 0), dazu das Flag
+`fb_nachweis_faellig` (1, wenn nachweispflichtige > 0). Die Quote `erbracht / pflichtige` entfällt.
+**Begründung:**
+- Die Zahlen sind ineinander enthalten (erbracht ≤ nachweispflichtige ≤ pflichtige, geprüft in allen 2.310 Zeilen).
+- Laut G-BA-Regelung (FKH-R 2020, § 3 Abs. 3) ist der Nachweis erst alle fünf Jahre fällig und nicht in den ersten fünf Jahren nach Facharztanerkennung. Bei `erbracht / pflichtige` würden Häuser, bei denen noch kein Nachweis fällig ist, 0 % zeigen. Das ist ein Timing-Effekt und kein Fehlverhalten.
+- Die Quote der Nachweispflichtigen misst die Erfüllung bei fälliger Pflicht.
+
+**Zerlegung der Nullen (219 Häuser mit erbracht = 0):**
+
+| Gruppe | Häuser | Deutung |
+|---|---|---|
+| Keine Pflichtigen | 58 | kleine Standorte (Median 23 Betten), vermutlich keine Fachärzte vor Ort (Annahme) |
+| Pflichtige, aber keine Nachweispflichtigen | 127 | Nachweis vermutlich noch nicht fällig (Annahme), wenige Pflichtige (Median 3) |
+| Nachweispflichtig, aber nichts erbracht | 34 | sehr kleine Zahlen (Median 2 Nachweispflichtige), Ursache nicht in den Daten sichtbar |
+
+**Verteilung:** 2.125 Häuser mit Quote, Median 1,0, Mittel 0,893, 1.291 Häuser genau bei 1,0 (Deckeneffekt).
+**Zusammenhang zum Target (Spearman mit `quote_auffaellig`):** −0,094 für `fb_quote_nachweis`, 0,008 für `quote_pflichtige`.
+Beide sind schwach, der Zusammenhang wird offen als schwach berichtet.
+**Offen:** Behandlung der 185 leeren Quoten bei der Modellierung (weglassen oder mit Flag behalten).
+
 ## Offene Entscheidungen
 
 | Thema | Frage |
@@ -139,3 +167,4 @@ Umwandlung in Zahlen.
 | Träger fehlt | 30 Standorte ohne Angabe: als "unbekannt" führen oder ausschließen? |
 | Pflegekräfte | Nur Pflegefachkräfte oder alle Pflege-Berufsgruppen? |
 | Stadt/Land | Ableitung aus `SO.Kreis` (Kreisfreie Stadt und Stadtkreis als Stadt) bestätigen |
+| Fortbildung, leere Quote | 185 Häuser ohne fällige Nachweise: bei der Modellierung weglassen oder mit Flag `fb_nachweis_faellig` behalten? |

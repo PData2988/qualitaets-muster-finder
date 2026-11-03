@@ -40,9 +40,11 @@ out["traeger_art"] = so["KH.Träger.Art"]
 # 6) Region: Bundesland übernehmen und aus dem Kreis Stadt/Land ableiten.
 out["bundesland"] = so["SO.Bundesland"]
 out["kreis"] = so["SO.Kreis"]
+
 #    SO.Kreis enthält einen Zusatz in Klammern ("Kiel (Kreisfreie Stadt)", "Ostholstein (Kreis)").
 #    Bei Doppelklammern wie "Halle (Saale) (Kreisfreie Stadt)" zählt nur die LETZTE Klammer.
 zusatz = so["SO.Kreis"].str.extract(r"\(([^()]*)\)\s*$")[0]
+
 #    Kreisfreie Stadt und Stadtkreis gelten als Stadt, Landkreis und Kreis als Land.
 out["stadt_land"] = zusatz.map({"Kreisfreie Stadt": "Stadt", "Stadtkreis": "Stadt",
                                 "Landkreis": "Land", "Kreis": "Land"})

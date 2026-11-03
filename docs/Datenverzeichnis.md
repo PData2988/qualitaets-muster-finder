@@ -84,13 +84,6 @@ Ablage: `data/processed/ziel_pro_standort.csv` (nicht im Repo). 1.821 Zeilen.
 `ueber_median` ist leer, wenn `ziel_belastbar` False ist. Median der Quote (nur belastbare Häuser): 0,0571.
 Kennzahlen: 1.416 belastbar, Label 1 bei 704 Häusern, Label 0 bei 712.
 
-## 5. Bekannte Datenprobleme (bisher)
-
-- Rohtabelle enthält Duplikate: 417.799 Zeilen werden zu 164.023 (siehe E03).
-- Von 2.310 Standorten haben 489 keine bewertbaren QI und damit keine Zielgröße (1.821 haben sie).
-- Weitere Probleme bei `SO` (Betten = 0, fehlende Trägerangaben, Dezimalkomma bei Koordinaten) und der
-  Personalliste sind erkannt, aber noch nicht bereinigt.
-
 ## 6. Merkmaltabelle `merkmale_so.csv`
 
 Entsteht in Schritt 3 (`03_merkmale_so.py`), eine Zeile je Standort mit nur den gewählten Merkmalen.
@@ -108,3 +101,35 @@ Ablage: `data/processed/merkmale_so.csv` (nicht im Repo). 2310 Zeilen.
 | `stadt_land` | Stadt oder Land | Text | Aus dem Klammerzusatz bei `kreis` abgeleitet: Kreisfreie Stadt und Stadtkreis = Stadt (753), Landkreis und Kreis = Land (1.557) |
 | `latitude` | Breitengrad | Zahl | Aus Dezimalkomma umgewandelt, alle in Deutschland |
 | `longitude` | Längengrad | Zahl | wie `latitude` |
+
+## 7. Merkmalstabelle Fortbildung `merkmale_fortbildung.csv`
+
+Entsteht in Schritt 4 (`04_fortbildung.py`) aus `data/raw/QS.Fortbildung.csv`, eine Zeile je Standort (2.310).
+Ablage: `data/processed/merkmale_fortbildung.csv` (nicht im Repo).
+
+Rohspalten (4, eine Zeile je `SO.QBID`, keine fehlenden Werte, Personenzahlen):
+
+| Rohspalte | Bedeutung |
+|---|---|
+| `QS.Fortbildungspflichtige` | Personen, die der Fortbildungspflicht unterliegen (Fachärzte, Psychotherapeuten) |
+| `QS.Nachweispflichtige` | davon Personen, deren Nachweis fällig ist |
+| `QS.Fortbildungsnachweis_Erbracht_Habende` | davon Personen, die den Nachweis erbracht haben |
+| `SO.QBID` | Standort-ID |
+
+Ausgabespalten:
+
+| Spalte | Bedeutung | Wertebereich |
+|---|---|---|
+| `SO.QBID` | Standort-ID (eindeutig) | |
+| `fb_quote_nachweis` | erbracht / nachweispflichtige, leer bei 0 Nachweispflichtigen | 0 bis 1, 185 leer |
+| `fb_nachweis_faellig` | 1, wenn mindestens eine Person nachweispflichtig ist | 1 (2.125) / 0 (185) |
+
+Kennzahlen: Median 1,000, Mittel 0,893, 1.291 Häuser genau bei 1,0. Begründung der Auswahl in E15.
+
+## Bekannte Datenprobleme (bisher)
+
+- Rohtabelle enthält Duplikate: 417.799 Zeilen werden zu 164.023 (siehe E03).
+- Von 2.310 Standorten haben 489 keine bewertbaren QI und damit keine Zielgröße (1.821 haben sie).
+- Weitere Probleme bei `SO` (Betten = 0, fehlende Trägerangaben, Dezimalkomma bei Koordinaten) und der
+  Personalliste sind erkannt, aber noch nicht bereinigt.
+- `QS.Fortbildung`: Die Quote hat einen starken Deckeneffekt (1.291 von 2.125 Häusern bei 1,0) und bei kleinen Nennern (Median 2 bis 3 Personen) nur grobe Stufen. 185 Häuser haben keine fälligen Nachweise und damit keine Quote.
