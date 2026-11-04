@@ -187,12 +187,28 @@ Helfer und Assistenz (Krankenpflegehelfer/in, Pflegehelfer/in, Pflegeassistent/i
 **Fehler beim Erkunden:** Beim ersten Vergleich fielen 380 Häuser ohne Helfer-Zeile heraus, weil leer + Zahl wieder leer ergibt.
 Fehlende Zeilen zählen deshalb als 0 Personen.
 
+## E18: Analysetabelle, nichts ausschließen, Träger fehlend = "unbekannt" (04.11.2026)
+
+**Entscheidung:** `analysetabelle.csv` entsteht per Left-Join auf `SO` (2.310 Standorte). Es wird kein Standort ausgeschlossen.
+Gefiltert wird erst in der Analyse über `ziel_belastbar` (1.416 Häuser mit Label). Fehlende Trägerangaben (30 Standorte)
+werden als eigene Kategorie "unbekannt" geführt.
+**Begründung:**
+- Die 97 Häuser mit Betten = 0 haben alle kein Label (unter den 1.416 sind die Quoten für Ärzte und Pflege vollständig).
+  Die Frage "Betten = 0 ausschließen oder getrennt behandeln" ist für die Modellierung damit erledigt.
+- Kleine Häuser (Betten <= 10: 13), Häuser ohne angestellte Ärzte (16) und ohne Pflegefachkräfte (3) sind unter den 1.416 selten (zusammen rund 1 %).
+- "unbekannt" erhält 22 Häuser mit Label, die sonst entfallen würden (1,6 %).
+- Die Entscheidungen lassen sich bei der Auswertung im Team (Montag) noch ändern, weil die Analysetabelle nichts löscht.
+**Wirkung:** 1.416 Häuser mit Label, davon 1.370 mit allen 8 Merkmalen. Es fehlt nur `fb_quote_nachweis` bei 46 Häusern
+(kein fälliger Nachweis, Flag `fb_nachweis_faellig` bleibt).
+**Einschränkung:** Die Häuser mit Label sind deutlich größer als die ohne (Betten-Median 230 gegen 36, unteres Viertel 132 gegen 17),
+weil kleine Häuser meist unter 5 bewertbare QI liegen (E07). Die Aussagen gelten damit für mittlere und große Häuser.
+Das wird in der Präsentation offen genannt. Der Uni-Anteil liegt mit Label bei 5,5 %, ohne bei 3,7 %.
+
 ## Offene Entscheidungen
 
 | Thema | Frage |
 |---|---|
-| Betten = 0 | 97 Standorte (bei 7 gibt es stationäre Fälle): ausschließen oder getrennt behandeln? |
-| Träger fehlt | 30 Standorte ohne Angabe: als "unbekannt" führen oder ausschließen? |
 | Pflegekräfte | Nur Pflegefachkräfte oder alle Pflege-Berufsgruppen? |
 | Stadt/Land | Ableitung aus `SO.Kreis` (Kreisfreie Stadt und Stadtkreis als Stadt) bestätigen |
 | Fortbildung, leere Quote | 185 Häuser ohne fällige Nachweise: bei der Modellierung weglassen oder mit Flag `fb_nachweis_faellig` behalten? |
+| Betten = 0 und kleine Häuser | 97 Standorte ohne Betten (Betten- und Personal-Quoten leer), dazu sehr kleine Häuser (Quoten überzeichnet) und 29 Belegkliniken ohne angestellte Ärzte: ausschließen, markieren oder behalten? Gemeinsam für Betten, Ärzte und Pflege entscheiden. |

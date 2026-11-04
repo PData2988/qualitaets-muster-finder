@@ -1,7 +1,7 @@
 # Datenverzeichnis
 
 Beschreibt, **welche Tabellen und Spalten** das Projekt nutzt, woher sie kommen und was darin steht.
-Stand: 03.11.2026 (Tag 2). Wird mit jedem Pipeline-Schritt ergänzt.
+Stand: 04.11.2026 (Tag 2). Wird mit jedem Pipeline-Schritt ergänzt.
 
 Datengrundlage: G-BA Qualitätsberichte (Qb-R), Berichtsjahr 2023, 84 CSV-Tabellen.
 Rohdaten liegen nur lokal in `data/raw` und sind nicht im Repo.
@@ -84,7 +84,7 @@ Ablage: `data/processed/ziel_pro_standort.csv` (nicht im Repo). 1.821 Zeilen.
 `ueber_median` ist leer, wenn `ziel_belastbar` False ist. Median der Quote (nur belastbare Häuser): 0,0571.
 Kennzahlen: 1.416 belastbar, Label 1 bei 704 Häusern, Label 0 bei 712.
 
-## 6. Merkmaltabelle `merkmale_so.csv`
+## 5. Merkmaltabelle `merkmale_so.csv`
 
 Entsteht in Schritt 3 (`03_merkmale_so.py`), eine Zeile je Standort mit nur den gewählten Merkmalen.
 Ablage: `data/processed/merkmale_so.csv` (nicht im Repo). 2310 Zeilen.
@@ -102,7 +102,7 @@ Ablage: `data/processed/merkmale_so.csv` (nicht im Repo). 2310 Zeilen.
 | `latitude` | Breitengrad | Zahl | Aus Dezimalkomma umgewandelt, alle in Deutschland |
 | `longitude` | Längengrad | Zahl | wie `latitude` |
 
-## 7. Merkmalstabelle Fortbildung `merkmale_fortbildung.csv`
+## 6. Merkmalstabelle Fortbildung `merkmale_fortbildung.csv`
 
 Entsteht in Schritt 4 (`04_fortbildung.py`) aus `data/raw/QS.Fortbildung.csv`, eine Zeile je Standort (2.310).
 Ablage: `data/processed/merkmale_fortbildung.csv` (nicht im Repo).
@@ -126,7 +126,7 @@ Ausgabespalten:
 
 Kennzahlen: Median 1,000, Mittel 0,893, 1.291 Häuser genau bei 1,0. Begründung der Auswahl in E15.
 
-## 6. Merkmalstabelle Personal `merkmale_personal.csv`
+## 7. Merkmalstabelle Personal `merkmale_personal.csv`
 
 Entsteht in Schritt 5 (`05_personal.py`) aus `data/raw/SO.Personalliste.csv` und `data/raw/SO.csv`, eine Zeile je Standort (2.310).
 Ablage: `data/processed/merkmale_personal.csv` (nicht im Repo).
@@ -174,6 +174,35 @@ Kennzahlen:
 | `pflege_pro_bett` | 2.213 | 0,682 | 0,663 | 3,50 |
 
 Begründung der Definitionen in E16 (Ärzte) und E17 (Pflege).
+
+## 8. Analysetabelle `analysetabelle.csv`
+
+Entsteht in Schritt 6 (`06_zusammenfuehren.py`), eine Zeile je Standort (2.310), 23 Spalten.
+Ablage: `data/processed/analysetabelle.csv` (nicht im Repo).
+
+Aufbau: Left-Join auf `SO.QBID` mit `merkmale_so.csv` als Basis, dazu `ziel_pro_standort.csv`, `merkmale_fortbildung.csv`
+und `merkmale_personal.csv`. Die Spalte `betten` kommt nur einmal vor. Es wird kein Standort ausgeschlossen.
+
+| Gruppe | Spalten | Quelle |
+|---|---|---|
+| Schlüssel | `SO.QBID` | alle |
+| Stammdaten | `betten`, `uni`, `betten_gueltig`, `traeger_art`, `bundesland`, `kreis`, `stadt_land`, `latitude`, `longitude` | Schritt 3 |
+| Ziel | `n_bewertbar`, `n_auffaellig`, `n_bestaetigt_A`, `quote_auffaellig`, `quote_A`, `ziel_belastbar`, `ueber_median` | Schritt 2 |
+| Fortbildung | `fb_quote_nachweis`, `fb_nachweis_faellig` | Schritt 4 |
+| Personal | `aerzte_vk`, `pflege_vk`, `aerzte_pro_bett`, `pflege_pro_bett` | Schritt 5 |
+
+Die acht Merkmale für die Analyse: `betten`, `aerzte_pro_bett`, `pflege_pro_bett`, `traeger_art`, `bundesland`, `stadt_land`,
+`uni`, `fb_quote_nachweis`. Ziel: `ueber_median` (nur bei `ziel_belastbar` = True).
+
+Bearbeitung:
+- `traeger_art` fehlend (30 Standorte) wird zu `unbekannt` (E18).
+- Die Ziel-Spalten sind bei 489 Standorten leer (keine bewertbaren QI), `ueber_median` zusätzlich bei den 405 nicht belastbaren.
+- Quoten pro Bett sind bei Betten = 0 leer (97 Standorte, alle ohne Label).
+
+Kennzahlen: 1.416 Standorte mit Label (704 Label 1, 712 Label 0), davon 1.370 mit allen 8 Merkmalen.
+Es fehlt nur `fb_quote_nachweis` bei 46 Standorten (kein fälliger Nachweis).
+
+Einschränkung: Die Standorte mit Label sind größer als die ohne (Betten-Median 230 gegen 36).
 
 ## Bekannte Datenprobleme (bisher)
 
