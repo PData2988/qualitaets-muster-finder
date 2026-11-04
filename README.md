@@ -68,3 +68,7 @@ Mindestanzahl, Schwelle) stehen oben in `src/philipp/02_zielgroesse.py` und sind
 | `06_zusammenfuehren.py` | alles zu einer Tabelle zusammenführen | `analysetabelle.csv` |
 
 Begründungen für alle Festlegungen: `docs/Entscheidungslog.md`. Bedeutung der Tabellen und Spalten: `docs/Datenverzeichnis.md`.
+
+## Analysetabelle ansehen
+
+[📊 Analysetabelle im Browser öffnen](https://claude.ai/artifact/LiaX1KA9txvuZs4E1sAMq7)
