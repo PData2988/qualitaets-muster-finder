@@ -8,3 +8,7 @@ Datengrundlage: G-BA Qualitätsberichte, Berichtsjahr 2023.
 - data/processed: erzeugte Tabellen (nicht im Repo)
 - src: Skripte
 - docs: Datenverzeichnis und Entscheidungslog
+
+- ## Analysetabelle ansehen
+
+[📊 Analysetabelle im Browser öffnen](https://claude.ai/artifact/LiaX1KA9txvuZs4E1sAMq7)
