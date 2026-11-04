@@ -11,4 +11,4 @@ Datengrundlage: G-BA Qualitätsberichte, Berichtsjahr 2023.
 
 - ## Analysetabelle ansehen
 
-[📊 Analysetabelle im Browser öffnen](https://claude.ai/artifact/LiaX1KA9txvuZs4E1sAMq7)
+[📊 Analysetabelle im Browser öffnen](analysetabelle.html)
