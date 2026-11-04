@@ -126,6 +126,55 @@ Ausgabespalten:
 
 Kennzahlen: Median 1,000, Mittel 0,893, 1.291 Häuser genau bei 1,0. Begründung der Auswahl in E15.
 
+## 6. Merkmalstabelle Personal `merkmale_personal.csv`
+
+Entsteht in Schritt 5 (`05_personal.py`) aus `data/raw/SO.Personalliste.csv` und `data/raw/SO.csv`, eine Zeile je Standort (2.310).
+Ablage: `data/processed/merkmale_personal.csv` (nicht im Repo).
+
+Aufbau der Rohtabelle `SO.Personalliste`: 78.637 Zeilen, 19 Spalten, Long-Format. Je Standort und Personalart steht eine Zeile
+(im Mittel 34 Zeilen je Standort, 8 bis 75). Je Standort und Personalart gibt es genau eine Zeile, keine fehlenden Zahlen.
+Gelesen werden nur drei Spalten, Personennamen werden nicht geladen.
+
+| Rohspalte | Bedeutung | Besonderheit |
+|---|---|---|
+| `SO.QBID` | Standort-ID | Verbindung zu `SO` |
+| `SO.Personal.Type` | Personalart (z. B. "Ärzte ohne Belegärzte", "Altenpfleger/in") | über 80 verschiedene Arten |
+| `SO.Personal.Anzahl` | Anzahl der Personen | Dezimalkomma, Vollkräfte (Belegärzte: Köpfe) |
+
+Verwendete Personalarten:
+
+| Gruppe | Personalarten | Verwendung |
+|---|---|---|
+| Ärzte | "Ärzte ohne Belegärzte" | Zähler von `aerzte_pro_bett` (E16) |
+| Pflegefachkräfte | "Gesundheits- und Krankenpfleger/in", "Gesundheits- und Kinderkrankenpfleger/in", "Altenpfleger/in", "Pflegefachpersonen", "Pflegefachpersonen BSc" | Summe ist Zähler von `pflege_pro_bett` (E17) |
+
+Nicht verwendet: Belegärzte (Köpfe statt Vollkräfte), Helfer und Assistenz (Krankenpflegehelfer/in, Pflegehelfer/in, Pflegeassistent/in),
+alle Zeilen mit "(ohne FA-Zuordnung)" (Teilmengen der Hauptzeilen, dürfen nie addiert werden) sowie alle übrigen Berufsgruppen
+(Hebammen, Therapieberufe, Assistenzberufe und weitere).
+
+Ausgabespalten:
+
+| Spalte | Bedeutung | Wertebereich |
+|---|---|---|
+| `SO.QBID` | Standort-ID (eindeutig) | |
+| `betten` | Bettenzahl aus `SO.Betten` | 0 bis 3.011 |
+| `aerzte_vk` | angestellte Ärzte in Vollkräften ("Ärzte ohne Belegärzte") | 0 bis 3.034,26 |
+| `pflege_vk` | Pflegefachkräfte in Vollkräften (Summe der 5 Arten) | 0 oder mehr |
+| `aerzte_pro_bett` | `aerzte_vk` / `betten`, leer bei Betten = 0 | 0 bis 1,71, 97 leer |
+| `pflege_pro_bett` | `pflege_vk` / `betten`, leer bei Betten = 0 | 0 bis 3,50, 97 leer |
+
+Fehlt für ein Haus die Zeile einer Personalart, zählt das als 0 Personen (bei Pflege relevant, weil nicht jedes Haus alle fünf Arten meldet).
+Betten und Vollkräfte bleiben als Rohwerte in der Tabelle, damit sich die Quoten nachrechnen lassen.
+
+Kennzahlen:
+
+| Merkmal | Werte | Median | Mittel | Maximum |
+|---|---|---|---|---|
+| `aerzte_pro_bett` | 2.213 | 0,250 | 0,266 | 1,71 |
+| `pflege_pro_bett` | 2.213 | 0,682 | 0,663 | 3,50 |
+
+Begründung der Definitionen in E16 (Ärzte) und E17 (Pflege).
+
 ## Bekannte Datenprobleme (bisher)
 
 - Rohtabelle enthält Duplikate: 417.799 Zeilen werden zu 164.023 (siehe E03).
@@ -133,3 +182,7 @@ Kennzahlen: Median 1,000, Mittel 0,893, 1.291 Häuser genau bei 1,0. Begründung
 - Weitere Probleme bei `SO` (Betten = 0, fehlende Trägerangaben, Dezimalkomma bei Koordinaten) und der
   Personalliste sind erkannt, aber noch nicht bereinigt.
 - `QS.Fortbildung`: Die Quote hat einen starken Deckeneffekt (1.291 von 2.125 Häusern bei 1,0) und bei kleinen Nennern (Median 2 bis 3 Personen) nur grobe Stufen. 185 Häuser haben keine fälligen Nachweise und damit keine Quote.
+- `SO.Personalliste`: Long-Format mit über 80 Personalarten. Zeilen mit "(ohne FA-Zuordnung)" sind Teilmengen der Hauptzeilen und dürfen nicht addiert werden.
+- `SO.Personalliste`: Belegärzte sind Köpfe (alle Werte ganzzahlig), alle übrigen Arten Vollkräfte. Beides darf nicht addiert werden.
+- `SO.Personalliste`: Bei 41 Häusern gibt es 0 angestellte Ärzte, davon 29 mit Belegärzten (Belegkliniken).
+- Personal pro Bett ist bei Häusern mit Betten = 0 (97) nicht definiert. Bei sehr kleinen Häusern ist die Quote durch den kleinen Nenner überzeichnet (2 Häuser über 3 Pflegekräfte je Bett), bei großen Häusern verzerren ambulante Tätigkeiten die Kennzahl.

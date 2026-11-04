@@ -159,6 +159,34 @@ Umwandlung in Zahlen.
 Beide sind schwach, der Zusammenhang wird offen als schwach berichtet.
 **Offen:** Behandlung der 185 leeren Quoten bei der Modellierung (weglassen oder mit Flag behalten).
 
+## E16: Ärzte pro Bett = angestellte Ärzte ÷ Betten (04.11.2026)
+
+**Entscheidung:** `aerzte_pro_bett` = Zeile "Ärzte ohne Belegärzte" (Vollkräfte) geteilt durch `SO.Betten`, leer bei Betten = 0.
+Belegärzte werden nicht addiert.
+**Begründung:** Belegärzte sind Köpfe (alle Werte ganzzahlig), die angestellten Ärzte Vollkräfte (nur 6 % ganzzahlig).
+Beides hat verschiedene Einheiten. Belegärzte sind bei über 75 % der Häuser 0 (Mittel 1,35, Max 70) und eher externe Partner.
+**Wirkung:** 2.213 Werte, Median 0,25, Mittel 0,27, Max 1,71, keine Werte über 2. 97 Häuser leer (Betten = 0, siehe E14).
+**Beobachtungen:**
+- 41 Häuser haben 0 angestellte Ärzte, davon 29 mit Belegärzten (Belegkliniken). Die 0 ist inhaltlich richtig.
+- Hohe Werte treten bei kleinen Häusern (kleiner Nenner) und großen Häusern (vermutlich Unikliniken, ambulante Tätigkeit der Ärzte) auf.
+  Beides ist erklärbar, kein Fehler. Der ambulante Anteil verzerrt die Kennzahl leicht, weil sie nur Betten im Nenner hat.
+
+## E17: Pflege pro Bett = Pflegefachkräfte ÷ Betten (04.11.2026)
+
+**Entscheidung:** `pflege_pro_bett` = Summe von fünf Zeilen (Gesundheits- und Krankenpfleger/in, Gesundheits- und Kinderkrankenpfleger/in,
+Altenpfleger/in, Pflegefachpersonen, Pflegefachpersonen BSc), Vollkräfte, geteilt durch Betten, leer bei Betten = 0.
+Helfer und Assistenz (Krankenpflegehelfer/in, Pflegehelfer/in, Pflegeassistent/in) zählen nicht mit.
+**Begründung:**
+- Die Aufgabe nennt "Pflegekräfte"; die Fachkräfte machen 92 % der Pflege-Vollkräfte aus (391.922 von 425.624).
+- Alle fünf Titel gehören in die Summe, weil Häuser je nach Meldung den alten Titel oder "Pflegefachpersonen" verwenden.
+- Die Zeilen "(ohne FA-Zuordnung)" sind Teilmengen der Hauptzeilen und werden nie addiert.
+- Die Wahl ändert die Rangfolge der Häuser kaum: Spearman 0,979 zwischen Fachkräfte-Variante und Variante inklusive Helfer.
+**Annahme:** Die Zuordnung der Berufsgruppen zu "Pflegefachkraft" ist unsere Einordnung, nicht Teil der Daten.
+**Wirkung:** 2.213 Werte, Median 0,68, Mittel 0,66, Max 3,50. 9 Häuser ohne Pflegefachkräfte (alle auch ohne Helfer).
+2 Häuser über 3 pro Bett (6 Betten mit 21 VK, 8 Betten mit 26,6 VK), vermutlich überwiegend ambulant oder teilstationär (Annahme).
+**Fehler beim Erkunden:** Beim ersten Vergleich fielen 380 Häuser ohne Helfer-Zeile heraus, weil leer + Zahl wieder leer ergibt.
+Fehlende Zeilen zählen deshalb als 0 Personen.
+
 ## Offene Entscheidungen
 
 | Thema | Frage |
