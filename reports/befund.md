@@ -7,7 +7,7 @@ Autor: Philipp · Stand: 12.11.2026 · Abbildungen: `reports/abbildungen/`
 - **Es gibt keinen starken Zusammenhang** zwischen den Merkmalen eines Hauses und der Zahl seiner auffälligen Qualitätsindikatoren (QI). Betten, Ärzte pro Bett, Pflege pro Bett, Fortbildungsquote und Stadt/Land zeigen praktisch keinen Zusammenhang.
 - **Zwei schwache Signale:** Unikliniken fallen etwas häufiger auf (68 % gegenüber 49 %). Auch das Bundesland hängt mit dem Ergebnis zusammen.
 - **Beide Signale sind mit Vorsicht zu lesen.** Sie sagen nicht, dass dort schlechter behandelt wird (siehe 4.).
-- **Das Land-Signal hängt zu einem Teil an der Codevergabe im Strukturierten Dialog** (Code H wird nur in 6 von 16 Ländern vergeben). Das sollten wir im Team klären.
+- **Das Land-Signal hängt zu einem Teil an der Codevergabe im Strukturierten Dialog** (Code H wird nur in 6 von 16 Ländern vergeben). Wir haben H im Team bewusst in der Zielgröße behalten, der Hinweis bleibt als Einschränkung stehen.
 
 ## 2. Worum es geht
 
@@ -29,12 +29,12 @@ Autor: Philipp · Stand: 12.11.2026 · Abbildungen: `reports/abbildungen/`
 | Pflege pro Bett | Kein Zusammenhang (0,008) | 4b |
 | Fortbildungsquote | Kein Zusammenhang (−0,035) | 5 |
 | Stadt / Land | Kein relevanter Unterschied (0,029) | 8a |
-| Trägerart | Leichter Hinweis: öffentliche Häuser öfter in Label 1 (53 %). Statistisch knapp nicht gesichert (p ≈ 0,06). | 6 |
-| Uniklinik | **Unikliniken 68 %, andere 49 % in Label 1** (p ≈ 0,001). Zusammenhang schwach (0,065). | 7 |
+| Trägerart | Öffentliche Häuser etwas öfter in Label 1 (53 %, freigemeinnützig 48 %, privat 48 %). Statistisch nicht gesichert (p = 0,15). | 6 |
+| Uniklinik | **Unikliniken 68 %, andere 49 % in Label 1** (p = 0,001). Zusammenhang schwach (0,065, p = 0,014). | 7 |
 | Bundesland | **Anteil Label 1 je Land zwischen 25 % und 67 %** (p < 0,001) | 8b |
 | Alle Merkmale untereinander | Siehe Heatmap (Spearman) | 10 |
 
-Spearman-Werte nahe 0 heißen: kein Zusammenhang. Alle Werte hier liegen unter 0,07. Die p-Werte sind Näherungen und sollten vor dem Abschluss mit einem Statistikpaket nachgerechnet werden.
+Spearman-Werte nahe 0 heißen: kein Zusammenhang. Alle Werte hier liegen unter 0,07. Die p-Werte sind mit SciPy berechnet (Chi-Quadrat-Test für Gruppenvergleiche, Spearman-Test für Zusammenhänge). Bei 10 Tests gleichzeitig zählt strenger als 0,05: Die Schwelle liegt dann bei etwa 0,005 (Bonferroni). Diese Hürde schaffen nur der Uni-Gruppenvergleich (p = 0,0014) und das Bundesland (p = 0,0001). Der Spearman-Wert der Uniklinik (p = 0,014) schafft sie nicht.
 
 **Personal erklärt den Uni-Effekt nicht.** Unikliniken haben mehr Ärzte und Pflege pro Bett. Beides hängt aber selbst nicht mit der Quote zusammen. Ärzte und Pflege pro Bett hängen untereinander zusammen (0,59), sie messen teilweise dasselbe.
 
@@ -70,7 +70,6 @@ Mit den vorhandenen Merkmalen lassen sich Häuser mit vielen und wenigen Auffäl
 
 ## 7. Offene Punkte
 
-- **H-Code mit der Betreuung klären** (soll er zur Zielgröße zählen?). Für Montag im Team vorbereiten.
+- **H-Code:** Das Team hat entschieden, H in der Zielgröße zu behalten (Betreuung lässt freie Hand). Die Auswirkung (Abschnitt 4) bleibt als bekannte Einschränkung dokumentiert.
 - Prüfen, ob die Ergebnisse bei den anderen Gruppenmitgliedern ähnlich aussehen.
-- p-Werte mit einem Statistikpaket nachrechnen.
 - Umgang mit fehlender Fortbildungsquote für die Modellierung festlegen.
