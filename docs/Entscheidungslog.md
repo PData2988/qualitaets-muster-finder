@@ -203,6 +203,26 @@ werden als eigene Kategorie "unbekannt" geführt.
 **Einschränkung:** Die Häuser mit Label sind deutlich größer als die ohne (Betten-Median 230 gegen 36, unteres Viertel 132 gegen 17),
 weil kleine Häuser meist unter 5 bewertbare QI liegen (E07). Die Aussagen gelten damit für mittlere und große Häuser.
 Das wird in der Präsentation offen genannt. Der Uni-Anteil liegt mit Label bei 5,5 %, ohne bei 3,7 %.
+ 
+## E19 – Einstellungen der Pipeline bleiben (Teamabgleich)
+
+Entscheidung: Das Team hat sich auf die Einstellungen der Pipeline geeinigt und behält sie bei:
+- Zielgröße: Anteil der auffälligen QI (Codes H, A und U) an allen bewertbaren QI (alle außer N).
+- Mindestens 5 bewertbare QI je Standort (MIN_QI = 5).
+- Standorte mit 0 Betten bleiben in der Analysetabelle. Es gibt Standorte, die tatsächlich keine Betten haben. Sie haben kein Label, weil die Personalkennzahlen pro Bett dann nicht berechnet werden (Division durch 0, leer).
+- Die Analysetabelle (analysetabelle.csv) ist die gemeinsame Grundlage.
+
+Begründung: Die Ergebnisse der Gruppenmitglieder waren ähnlich, die Einstellungen wurden gemeinsam geprüft. Die Betreuung hat die Wahl freigegeben.
+
+Hinweis (aus der deskriptiven Analyse): H wird nur in 6 von 16 Bundesländern vergeben. Ohne H würden 217 von 1.416 Häusern das Label wechseln. H bleibt trotzdem in der Zielgröße, die Auswirkung steht als Einschränkung im Befund.
+
+## E20 – Fehlende Fortbildungsquote im ML-Teil
+
+Entscheidung: Die 46 Standorte mit Label und leerer Fortbildungsquote (keine nachweispflichtigen Personen) bleiben unverändert (leere Werte). Der Entscheidungsbaum und der Random Forest verarbeiten sie direkt.
+
+Begründung: Test mit Alternative (Median einsetzen plus Kennzeichen fb_fehlt) ergab dieselbe Trefferquote (0,542). Der Baum verwendet die Fortbildungsquote nicht. Anteil Label 1 bei den 46 Häusern: 39 % (übrige 50 %), bei dieser Gruppengröße nicht gesichert.
+
+Offen: Bei Modellen, die keine leeren Werte verarbeiten, Option C (Median + Kennzeichen) verwenden.
 
 ## Offene Entscheidungen
 
@@ -210,6 +230,6 @@ Das wird in der Präsentation offen genannt. Der Uni-Anteil liegt mit Label bei 
 |---|---|
 | Pflegekräfte | Nur Pflegefachkräfte oder alle Pflege-Berufsgruppen? |
 | Stadt/Land | Ableitung aus `SO.Kreis` (Kreisfreie Stadt und Stadtkreis als Stadt) bestätigen |
-| Fortbildung, leere Quote | 185 Häuser ohne fällige Nachweise: bei der Modellierung weglassen oder mit Flag `fb_nachweis_faellig` behalten? |
+| Fortbildung, leere Quote | 185 Häuser ohne fällige Nachweise: bei der Modellierung weglassen oder mit Flag `fb_nachweis_faellig` behalten? (entschieden)|
 | Betten = 0 und kleine Häuser | 97 Standorte ohne Betten (Betten- und Personal-Quoten leer), dazu sehr kleine Häuser (Quoten überzeichnet) und 29 Belegkliniken ohne angestellte Ärzte: ausschließen, markieren oder behalten? Gemeinsam für Betten, Ärzte und Pflege entscheiden. |
 | Fehlende Fortbildungsquote (46 Standorte mit Label, Quote leer, weil keine nachweispflichtigen Personen) | Vorerst unverändert gelassen. Beim Bonus-ML-Teil (Entscheidungsbaum) prüfen: Option C (Median einsetzen + Kennzeichen fb_fehlt, bzw. fb_nachweis_faellig), alternativ Zeilen weglassen oder Baum mit leeren Werten rechnen lassen. Vorher kurz prüfen, ob die 46 Häuser beim Label auffallen. | Offen, bis ML-Teil |
