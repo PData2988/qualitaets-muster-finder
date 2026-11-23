@@ -1,0 +1,29 @@
+# Design der App – Projektfarben (siehe app/hilfen/farben.py)
+# - Umschalten: Schalter "Dunkelmodus" oben rechts (app/hilfen/theme.py)
+# - Standard: hell, Auswahl gilt für alle Seiten
+
+[theme]
+base = "light"
+primaryColor = "#12239E"
+
+# Heller Modus – Projektfarben
+[theme.light]
+primaryColor = "#12239E"
+textColor = "#09124F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF5FF"
+
+[theme.light.sidebar]
+backgroundColor = "#EDF5FF"
+secondaryBackgroundColor = "#FFFFFF"
+
+# Dunkler Modus – schwarz, Seitenleiste etwas heller
+[theme.dark]
+primaryColor = "#12239E"
+textColor = "#FFFFFF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1A1A1A"
+
+[theme.dark.sidebar]
+backgroundColor = "#161616"
+secondaryBackgroundColor = "#262626"
