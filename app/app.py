@@ -39,19 +39,11 @@ aehnliche_haeuser = st.Page(
     icon="🔍",
 )
 
-risiko_rechner = st.Page(
-    "seiten/risiko_rechner.py",
-    title="Risiko-Rechner",
-    icon="🎯",
-)
-
-
 # Navigation in der Seitenleiste – gruppiert nach Bereichen
 navigation = st.navigation(
     {
         "Einstieg": [start],
         "Analyse": [uebersicht, vergleiche, aehnliche_haeuser],
-        "Modell": [risiko_rechner],
     }
 )
 

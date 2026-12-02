@@ -55,8 +55,7 @@ st.subheader("Was zeigt die App?")
 st.markdown(
     "- **Übersicht:** Karte, Kennzahlen und Verteilung der Auffälligkeitsquote\n"
     "- **Vergleiche:** Häuser mit vielen und wenigen Problemen nach einem Merkmal gegenüberstellen\n"
-    "- **Ähnliche Häuser:** vergleichbare Häuser nach Größe und Personal finden, auf Wunsch mit gleicher Region oder Trägerart\n"
-    "- **Risiko-Rechner:** Einschätzung durch den Entscheidungsbaum (folgt)"
+    "- **Ähnliche Häuser:** vergleichbare Häuser nach Größe und Personal finden, auf Wunsch mit gleicher Region oder Trägerart"
 )
 
 st.info(
