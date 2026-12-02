@@ -1,16 +1,18 @@
 import streamlit as st
 
-from hilfen.daten import gefilterte_daten
-
-
-daten = gefilterte_daten()
 
 st.title("🎯 Risiko-Rechner")
 
 st.info(
-    "Platzhalter – Inhalt folgt.",
+    "Dieser Teil folgt später. Hier soll der Entscheidungsbaum des Teams "
+    "eine Einschätzung für ein Haus geben.",
     icon="🚧",
 )
 
-# Test: Filter kommen an
-st.caption(f"{len(daten)} Standorte in der aktuellen Auswahl")
+st.markdown(
+    "Bis dahin:\n"
+    "- **Vergleiche:** zeigt, wie sich Häuser mit vielen und wenigen Problemen je Merkmal unterscheiden\n"
+    "- **Ähnliche Häuser:** zeigt, wie vergleichbare Häuser abschneiden"
+)
+
+st.caption("Stand des Modells: reports/befund_modell.md")

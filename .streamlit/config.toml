@@ -19,7 +19,7 @@ secondaryBackgroundColor = "#FFFFFF"
 
 # Dunkler Modus – schwarz, Seitenleiste etwas heller
 [theme.dark]
-primaryColor = "#12239E"
+primaryColor = "#6B7FF5"  # helleres Königsblau – auf Schwarz lesbar
 textColor = "#FFFFFF"
 backgroundColor = "#000000"
 secondaryBackgroundColor = "#1A1A1A"

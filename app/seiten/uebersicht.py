@@ -3,6 +3,7 @@ import streamlit as st
 
 from hilfen.daten import gefilterte_daten
 from hilfen.farben import KOENIGSBLAU, LABEL_FARBEN, LABEL_NAMEN
+from hilfen.format import prozent, zahl
 
 
 # Grau für Häuser ohne Label (unter 5 QI)
@@ -11,16 +12,6 @@ OHNE_LABEL = "nicht belastbar"
 
 # Schwelle für Label 1 – Teamentscheidung (Median aller belastbaren Häuser)
 MEDIAN_SCHWELLE = 0.0571
-
-
-def zahl(wert):
-    # deutsches Zahlenformat: 1.416
-    return f"{wert:,}".replace(",", ".")
-
-
-def prozent(wert):
-    # deutsches Prozentformat: 49,7 %
-    return f"{wert * 100:.1f} %".replace(".", ",")
 
 
 daten = gefilterte_daten()
