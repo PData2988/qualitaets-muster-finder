@@ -108,16 +108,8 @@ Im korrigierten Notebook wird die Vergleichsquote in jedem Kreuzvalidierungs-Dur
 4. **Uniklinik:** nur 70 bis 78 Häuser.
 5. **Kleine Nenner und Rauschen im Label** (siehe `befund.md`) begrenzen jedes Modell.
 6. **Fachabteilungen** (`FA.csv` und `Abt301.csv`) wurden nicht gesondert ausgewertet. Die Leistungsbereiche der Qualitätssicherung sind das genauere Maß, hängen aber eng damit zusammen.
-7. **Referenzbereiche:** Ein Teil der Indikatoren hat einen relativen Bereich (z. B. 95. Perzentil), bei dem nur der auffällige Rand der Verteilung außerhalb liegt. Auffällig heißt dort „am schlechtesten Ende", nicht „verfehlt einen festen Standard". Die Zahl dieser Indikatoren wurde noch nicht ausgezählt.
+7. **Referenzbereiche:** 90 von 190 Indikatoren (47 %) haben einen Perzentil-Referenzbereich. (z. B. 95. Perzentil), bei dem nur der auffällige Rand der Verteilung außerhalb liegt. Auffällig heißt dort „am schlechtesten Ende", nicht „verfehlt einen festen Standard". Die Zahl dieser Indikatoren wurde noch nicht ausgezählt.
 
 ## 6. Fazit
 
 Der Hinweis des Betreuers trifft inhaltlich zu: Die Auffälligkeitsquote hängt vom Leistungsprofil ab, zum Teil stark. Auf Hausebene und in der Vorhersage bleibt der Effekt klein. Als Erklärung für die Unterschiede zwischen den Häusern reicht er nicht. **Bundesland und Uniklinik** bleiben die deutlichsten Unterschiede, auch nach Herausrechnen des Fachmixes.
-
-## 7. Offene Punkte
-
-- Anzahl der Indikatoren mit Perzentil-Bereich auszählen und im Befund ergänzen.
-- Optional: AUC je einzelnem Merkmal als kurze Tabelle.
-- Optional: Fachabteilungen aus `FA.csv` als Gruppen gegenüberstellen.
-- Entscheidungslog: Zusatzanalyse Fachbereich (ohne Änderung der Pipeline) eintragen.
-- Mit dem Team klären, ob die Ergebnisse (Bundesland und Uni nach Mix-Bereinigung) für den Abgleich relevant sind.

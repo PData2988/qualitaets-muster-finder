@@ -85,10 +85,3 @@ Ihr Modell ist ein regelbasierter Risikowert in Power BI und nicht aus den Daten
 ## 6. Fazit
 
 Der Entscheidungsbaum bestätigt den Befund der deskriptiven Analyse: **Die erfassten Merkmale tragen kaum etwas zur Unterscheidung von Häusern mit vielen und wenigen Auffälligkeiten bei.** Weder ein flacher Baum noch ein Random Forest kommen über das Niveau des Zufalls hinaus. Das ist ein gültiges Ergebnis und kein Fehler der Methode. Ein Risikorechner würde mehr versprechen, als die Daten hergeben, und sollte deshalb nur als Demonstration mit klarem Hinweis gezeigt werden.
-
-## 7. Offene Punkte
-
-- Kollegin bitten, ihre Kennzahlen auch auf allen 1.416 Standorten zu berechnen (und ob die Regeln vor dem Blick auf die Testhäuser festgelegt wurden).
-- Optional: Permutationswichtigkeit (welche Merkmale tragen überhaupt etwas) und Abbildung des Baums für die Präsentation.
-- Dem Streamlit-Kollegen mitteilen, dass ein Risikorechner kaum Vorhersagekraft hat.
-- Entscheidungslog: E20 (Fortbildungsquote) eintragen, Team-Aufteilung als Entscheidung dokumentieren.

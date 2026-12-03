@@ -4,7 +4,7 @@ Hält fest, **welche Entscheidungen** im Projekt getroffen wurden, **warum**, un
 Ziel: Jede Person (und die Abschlusspräsentation) kann nachvollziehen, warum die Daten so aussehen, wie sie aussehen.
 Jede Entscheidung bekommt eine Nummer, ein Datum und eine Begründung mit Zahlen, wo möglich.
 
-Stand: 03.11.2026 (Tag 2)
+Stand: 03.12.2026
 
 ---
 
@@ -41,6 +41,7 @@ und den Großteil der 1 GB ausmachen. Sie werden für Ziel und Merkmale nicht ge
 R, D und S bleiben im Nenner.
 **Wirkung:** 77.537 Zeilen, 1.821 Standorte (drei Standorte haben nur N-Codes).
 **Begründung:** Bei N-Codes ist keine Auffälligkeit feststellbar, sie dürfen die Quote nicht verwässern.
+**Nachtrag (03.12.2026):** Die 31.283 N-Zeilen sind nicht einheitlich. Bei 55 % fehlt das Ergebnis ganz, bei 45 % (13.961) gibt es ein Ergebnis und eine Fallzahl, aber keine Bewertung. Der Referenzbereich ist bei allen N-Zeilen vorhanden. Häufigster Fallzahl-Eintrag ist `<=3`. Warum diese Zeilen nicht bewertet werden, ist nicht geprüft. Für die Quote ändert das nichts, N bleibt aus Zähler und Nenner heraus.
 
 ## E06: Definition "auffällig" = H + A + U (03.11.2026)
 
@@ -157,7 +158,7 @@ Umwandlung in Zahlen.
 **Verteilung:** 2.125 Häuser mit Quote, Median 1,0, Mittel 0,893, 1.291 Häuser genau bei 1,0 (Deckeneffekt).
 **Zusammenhang zum Target (Spearman mit `quote_auffaellig`):** −0,094 für `fb_quote_nachweis`, 0,008 für `quote_pflichtige`.
 Beide sind schwach, der Zusammenhang wird offen als schwach berichtet.
-**Offen:** Behandlung der 185 leeren Quoten bei der Modellierung (weglassen oder mit Flag behalten).
+**Erledigt:** Behandlung der leeren Quoten bei der Modellierung siehe E20 (für die 46 Häuser mit Label).
 
 ## E16: Ärzte pro Bett = angestellte Ärzte ÷ Betten (04.11.2026)
 
@@ -204,32 +205,56 @@ werden als eigene Kategorie "unbekannt" geführt.
 weil kleine Häuser meist unter 5 bewertbare QI liegen (E07). Die Aussagen gelten damit für mittlere und große Häuser.
 Das wird in der Präsentation offen genannt. Der Uni-Anteil liegt mit Label bei 5,5 %, ohne bei 3,7 %.
  
-## E19 – Einstellungen der Pipeline bleiben (Teamabgleich)
+## E19: Einstellungen der Pipeline bleiben (Teamabgleich, 16.11.2026)
 
-Entscheidung: Das Team hat sich auf die Einstellungen der Pipeline geeinigt und behält sie bei:
+**Entscheidung:** Das Team hat sich auf die Einstellungen der Pipeline geeinigt und behält sie bei:
 - Zielgröße: Anteil der auffälligen QI (Codes H, A und U) an allen bewertbaren QI (alle außer N).
 - Mindestens 5 bewertbare QI je Standort (MIN_QI = 5).
 - Standorte mit 0 Betten bleiben in der Analysetabelle. Es gibt Standorte, die tatsächlich keine Betten haben. Sie haben kein Label, weil die Personalkennzahlen pro Bett dann nicht berechnet werden (Division durch 0, leer).
 - Die Analysetabelle (analysetabelle.csv) ist die gemeinsame Grundlage.
 
-Begründung: Die Ergebnisse der Gruppenmitglieder waren ähnlich, die Einstellungen wurden gemeinsam geprüft. Die Betreuung hat die Wahl freigegeben.
+**Begründung:** Die Ergebnisse der Gruppenmitglieder waren ähnlich, die Einstellungen wurden gemeinsam geprüft. Die Betreuung hat die Wahl freigegeben.
 
-Hinweis (aus der deskriptiven Analyse): H wird nur in 6 von 16 Bundesländern vergeben. Ohne H würden 217 von 1.416 Häusern das Label wechseln. H bleibt trotzdem in der Zielgröße, die Auswirkung steht als Einschränkung im Befund.
+**Hinweis (aus der deskriptiven Analyse):** H wird nur in 6 von 16 Bundesländern vergeben. Ohne H würden 217 von 1.416 Häusern das Label wechseln. H bleibt trotzdem in der Zielgröße, die Auswirkung steht als Einschränkung im Befund.
 
-## E20 – Fehlende Fortbildungsquote im ML-Teil
+## E20: Fehlende Fortbildungsquote im ML-Teil (18.11.2026)
 
-Entscheidung: Die 46 Standorte mit Label und leerer Fortbildungsquote (keine nachweispflichtigen Personen) bleiben unverändert (leere Werte). Der Entscheidungsbaum und der Random Forest verarbeiten sie direkt.
+**Entscheidung:** Die 46 Standorte mit Label und leerer Fortbildungsquote (keine nachweispflichtigen Personen) bleiben unverändert (leere Werte). Der Entscheidungsbaum und der Random Forest verarbeiten sie direkt.
 
-Begründung: Test mit Alternative (Median einsetzen plus Kennzeichen fb_fehlt) ergab dieselbe Trefferquote (0,542). Der Baum verwendet die Fortbildungsquote nicht. Anteil Label 1 bei den 46 Häusern: 39 % (übrige 50 %), bei dieser Gruppengröße nicht gesichert.
+**Begründung:** Test mit Alternative (Median einsetzen plus Kennzeichen fb_fehlt) ergab dieselbe Trefferquote (0,542). Der Baum verwendet die Fortbildungsquote nicht. Anteil Label 1 bei den 46 Häusern: 39 % (übrige 50 %), bei dieser Gruppengröße nicht gesichert.
 
-Offen: Bei Modellen, die keine leeren Werte verarbeiten, Option C (Median + Kennzeichen) verwenden.
+**Hinweis:** Bei Modellen, die keine leeren Werte verarbeiten, Option C (Median + Kennzeichen) verwenden.
 
-## Offene Entscheidungen
+## E21: Aufteilung Training und Test aus dem Team (18.11.2026)
 
-| Thema | Frage |
+**Entscheidung:** Für den Entscheidungsbaum und den Random Forest gilt die Aufteilung der Kollegin aus Power BI: 295 Teststandorte (Datei `295 Standort-IDs_fuer_Philip.csv`), die übrigen 1.121 zum Lernen.
+**Begründung:** Mit denselben Testhäusern lassen sich die Kennzahlen des Modells mit dem DAX-Risikowert der Kollegin vergleichen. Im Testteil liegen 47,1 % im Label 1, die Basislinie (immer Label 0) liegt bei 52,9 %.
+**Alternative:** Eigene 80/20-Aufteilung (284 Testhäuser). Dasselbe Modell kam dort auf Accuracy 54,2 % und Recall 33 %, auf dem Team-Testteil auf 55,6 % und Recall 12 %. Bei knapp 300 Testhäusern schwanken Kennzahlen um etwa ±6 Prozentpunkte.
+**Wirkung:** Zusätzlich zur Team-Aufteilung wird eine 5-fache Kreuzvalidierung über alle 1.416 Häuser berichtet (Baum 51,6 %, Random Forest 51,3 %, Basislinie 50,3 %). Sie ist verlässlicher als ein einzelner Testteil.
+**Offen:** Der Vergleich mit dem DAX-Modell auf allen 1.416 Häusern (siehe `befund_modell.md`).
+
+## E22: Zusatzanalyse Fachbereich ohne Änderung der Pipeline (24.11.2026)
+
+**Entscheidung:** Die Anregung des Betreuers (Einfluss der Fachrichtung) wird mit den Leistungsbereichen der Qualitätssicherung untersucht. Pipeline und Analysetabelle bleiben unverändert. Alle neuen Größen werden nur in den Notebooks `03_fachbereich` und `04_fachbereich_modell` aus der QI-Tabelle berechnet.
+**Begründung:** Die Leistungsbereiche sind das genauere Maß und stecken schon in der QI-Tabelle (30 Bereiche, 190 Indikatoren). Die Fachabteilungen (`FA.csv`, `Abt301.csv`) wurden nicht gesondert ausgewertet.
+**Vor der Auswertung festgelegt:** Mindestens 100 Häuser mit und ohne Bereich (16 Bereiche), Indikatoren mit mindestens 30 Häusern, Zusatzprüfung bei Häusern mit mindestens 20 bewertbaren QI.
+**Methode:** Die erwartete Haus-Quote (Mix der Indikatoren, Quote der übrigen Häuser) wird für die Korrelationsanalysen „leave-one-out“ berechnet. Im Modell erzeugte das ein Datenleck (AUC 0,947 bei Häusern mit 5 bis 9 QI, erste Auswertung mit AUC 0,60 verworfen). Deshalb wird sie im Modell in jedem Kreuzvalidierungs-Durchlauf nur aus den Trainingshäusern berechnet.
+**Wirkung:** Die Bereichs-Quote unterscheidet sich stark (1,7 % bis 12,7 %), auf Hausebene bleibt der Effekt klein (Spearman 0,14 bei Häusern ab 20 QI, Modell AUC +0,02, im Bereich der Schwankung). Bundesland und Uniklinik bleiben nach Herausrechnen des Fachmixes bestehen. Bei 90 von 190 Indikatoren ist der Referenzbereich relativ (Perzentil), „auffällig“ heißt dort „am schlechtesten Ende der Verteilung“. Details in `befund_fachbereich.md`.
+**Einschränkung:** Die erwartete Haus-Quote ist kein unabhängiges Merkmal des Hauses, sie wird aus denselben Indikatoren abgeleitet wie das Ziel und eignet sich nicht für eine Vorhersage von außen.
+
+## Offene Entscheidungen (Stand 03.12.2026)
+
+| Thema | Frage | Stand |
+|---|---|---|
+| Fachabteilungen als Gruppen | `FA.csv` und `Abt301.csv` den Häusern gegenüberstellen? (optional) | offen |
+| Ergebnisse für den Teamabgleich | Sind Bundesland und Uniklinik nach Bereinigung um den Fachmix für den Abgleich relevant? | offen, mit dem Team klären |
+
+### Erledigt
+
+| Thema | Entscheidung |
 |---|---|
-| Pflegekräfte | Nur Pflegefachkräfte oder alle Pflege-Berufsgruppen? |
-| Stadt/Land | Ableitung aus `SO.Kreis` (Kreisfreie Stadt und Stadtkreis als Stadt) bestätigen |
-| Fortbildung, leere Quote | 185 Häuser ohne fällige Nachweise: bei der Modellierung weglassen oder mit Flag `fb_nachweis_faellig` behalten? (entschieden)|
-| Betten = 0 und kleine Häuser | 97 Standorte ohne Betten (Betten- und Personal-Quoten leer), dazu sehr kleine Häuser (Quoten überzeichnet) und 29 Belegkliniken ohne angestellte Ärzte: ausschließen, markieren oder behalten? Gemeinsam für Betten, Ärzte und Pflege entscheiden. |
-| Fehlende Fortbildungsquote (46 Standorte mit Label, Quote leer, weil keine nachweispflichtigen Personen) | Vorerst unverändert gelassen. Beim Bonus-ML-Teil (Entscheidungsbaum) prüfen: Option C (Median einsetzen + Kennzeichen fb_fehlt, bzw. fb_nachweis_faellig), alternativ Zeilen weglassen oder Baum mit leeren Werten rechnen lassen. Vorher kurz prüfen, ob die 46 Häuser beim Label auffallen. | Offen, bis ML-Teil |
+| Pflegekräfte | Nur Pflegefachkräfte (E17), Pipeline im Teamabgleich beibehalten (E19) |
+| Stadt/Land | Ableitung aus `SO.Kreis` (E11), Pipeline im Teamabgleich beibehalten (E19) |
+| Betten = 0 und kleine Häuser | Bleiben in der Tabelle, ohne Label (E10, E18, E19) |
+| Fortbildung, leere Quote (185 Häuser, davon 46 mit Label) | Leer lassen, Baum und Forest verarbeiten sie direkt (E15, E20) |
+| Trägerangabe fehlt (30 Standorte) | Eigene Kategorie „unbekannt“ (E18) |

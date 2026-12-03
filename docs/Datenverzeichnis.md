@@ -1,7 +1,7 @@
 # Datenverzeichnis
 
 Beschreibt, **welche Tabellen und Spalten** das Projekt nutzt, woher sie kommen und was darin steht.
-Stand: 04.11.2026 (Tag 2). Wird mit jedem Pipeline-Schritt ergänzt.
+Stand: 03.12.2026. Pipeline (Schritte 1 bis 6) und die Auswertungs-Notebooks 01 bis 04 sind abgeschlossen.
 
 Datengrundlage: G-BA Qualitätsberichte (Qb-R), Berichtsjahr 2023, 84 CSV-Tabellen.
 Rohdaten liegen nur lokal in `data/raw` und sind nicht im Repo.
@@ -14,11 +14,11 @@ Von den 84 Tabellen nutzt das Projekt vier. Alle hängen über `SO.QBID` (Stando
 |---|---|---|---|
 | `QS.Qualitätsindikator` | 417.799 (roh) | Quelle der Zielgröße | bereinigt (Schritt 1 und 2) |
 | `SO` | 2.310 | Stammtabelle, eine Zeile je Standort, Basis für den späteren Merge | Merkmale aufbereitet (Schritt 3) |
-| `QS.Fortbildung` | 2.310 | Fortbildungsquote | offen |
-| `SO.Personalliste` | 78.637 | Ärzte und Pflegekräfte pro Bett | offen |
+| `QS.Fortbildung` | 2.310 | Fortbildungsquote | Merkmal aufbereitet (Schritt 4) |
+| `SO.Personalliste` | 78.637 | Ärzte und Pflegekräfte pro Bett | Merkmale aufbereitet (Schritt 5) |
 
 Nicht genutzt: alle `*.Key`-Lookups, Textseiten, die abteilungsbezogenen Tabellen (`FA`, `HD`, `OPS`, ...) und `GIQI`
-(nur 144 Standorte). Begründungen im Entscheidungslog (E01).
+(nur 144 Standorte). Begründungen im Entscheidungslog (E01). Die Fachabteilungen (`FA.csv`, `Abt301.csv`) wurden auch in der Zusatzanalyse Fachbereich nicht ausgewertet (E22), dort dienen die Leistungsbereiche der QI-Tabelle.
 
 ## 2. Schlüssel
 
@@ -39,28 +39,34 @@ Alle Spalten werden zunächst als Text gelesen (`dtype=str`), Zahlen werden gezi
 | `SO.QBID` | Standort-ID | Verbindung zu `SO` |
 | `QSErgBewStrukDialog` | Bewertung des Ergebnisses (Buchstabe + Zahl) | siehe Codes unten |
 | `QSQI.AEKey` | Schlüssel der Auswertungseinheit | ein Wert je Standort |
-| `QSQI.Leistungsbereich` | Fachgebiet des Indikators | |
-| `QSQI.Indikator` | Name des Indikators, am Anfang die 5-stellige ID | |
+| `QSQI.Leistungsbereich` | Fachgebiet des Indikators, am Anfang das Kürzel (z. B. `DEK`, `PCI`, `GYN-OP`) | 30 Bereiche bei den bewertbaren QI der 1.416 Häuser |
+| `QSQI.Indikator` | Name des Indikators, am Anfang die 5-stellige ID | 190 Indikatoren bei den bewertbaren QI der 1.416 Häuser |
 | `QSQI.ArtDesWertes` | `QI` = Qualitätsindikator, sonst Kennzahl (TKez, EKez, KKez, TKEZ) | nur `QI` wird genutzt |
 | `QSQI.Ergebnis` | Ergebniswert des Standorts | Dezimalkomma möglich, teils leer |
-| `QSQI.Referenzbereich` | Bereich, in dem ein Ergebnis als unauffällig gilt | teils Freitext statt Zahl |
+| `QSQI.Referenzbereich` | Bereich, in dem ein Ergebnis als unauffällig gilt | teils Freitext statt Zahl. Bei 90 von 190 Indikatoren relativ (Perzentil, z. B. „≤ 2,27 (95. Perzentil)“): auffällig heißt dort „am schlechtesten Ende der Verteilung“ |
 | `QSQI.Referenzwert` | Zahlenwert zum Referenzbereich | bei etwa der Hälfte leer |
 | `QSQI.Bundesdurchschnitt` | Bundesweiter Vergleichswert | |
-| `QSQI.FallzahlGrundgesamtheit` | Fälle, auf die sich das Ergebnis bezieht | teils leer |
+| `QSQI.FallzahlGrundgesamtheit` | Fälle, auf die sich das Ergebnis bezieht | teils leer, Text möglich (z. B. `<=3` bei kleinen Fallzahlen) |
 
 ### Bewertungscodes (`QSErgBewStrukDialog`)
 
 Der erste Buchstabe bestimmt die Gruppe. Zahlen in der bereinigten QI-Tabelle (108.820 Zeilen):
 
-| Gruppe | Bedeutung | Zeilen |
-|---|---|---|
-| R (R10) | Ergebnis liegt im Referenzbereich | 71.559 |
-| N (N01, N02, N99) | Bewertung nicht vorgesehen | 31.283 |
-| U (U61, U62, U63, U99) | nach Strukturiertem Dialog qualitativ unauffällig | 2.871 |
-| A (A71, A72, A99) | nach Strukturiertem Dialog qualitativ auffällig | 1.220 |
-| H (H99) | Einrichtung auf rechnerisch auffälliges Ergebnis hingewiesen | 851 |
-| S (S92, S99) | Sonstiges | 547 |
-| D (D80, D81, D99) | Bewertung nicht möglich wegen fehlerhafter Dokumentation | 489 |
+| Gruppe | Bedeutung | Zeilen | Rolle in der Zielgröße |
+|---|---|---|---|
+| R (R10) | Ergebnis liegt im Referenzbereich | 71.559 | bewertbar, nicht auffällig |
+| N (N01, N02, N99) | Bewertung nicht vorgesehen | 31.283 | nicht bewertbar (zählt nicht mit) |
+| U (U61, U62, U63, U99) | nach Strukturiertem Dialog qualitativ unauffällig | 2.871 | bewertbar, **auffällig** |
+| A (A71, A72, A99) | nach Strukturiertem Dialog qualitativ auffällig | 1.220 | bewertbar, **auffällig** |
+| H (H99) | Einrichtung auf rechnerisch auffälliges Ergebnis hingewiesen | 851 | bewertbar, **auffällig** |
+| S (S92, S99) | Sonstiges | 547 | bewertbar, nicht auffällig |
+| D (D80, D81, D99) | Bewertung nicht möglich wegen fehlerhafter Dokumentation | 489 | bewertbar, nicht auffällig |
+
+Begründung der Zuordnung in E05 und E06. U zählt als auffällig, weil das rechnerische Ergebnis außerhalb des Referenzbereichs lag, auch wenn der Dialog es später entlastet hat.
+
+**N ist nicht einheitlich** (Prüfung vom 03.12.2026): Bei 55 % der N-Zeilen fehlt das Ergebnis, bei 45 % (13.961) gibt es ein Ergebnis und eine Fallzahl, aber keine Bewertung. Der Referenzbereich ist bei allen N-Zeilen vorhanden. Die Ursache ist nicht geprüft.
+
+**Code H** wird nur in 6 von 16 Bundesländern vergeben (Rheinland-Pfalz, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Hessen, Baden-Württemberg, Bayern). Ohne H würden 217 von 1.416 Häusern das Label wechseln (E19).
 
 Hinweis: A71, A72, U61 bis U63, D80, D81 und S92 stehen nicht in der Lookup-Tabelle `BewertungStrukDialog`.
 Die Bedeutung ist aus dem Buchstaben abgeleitet (Annahme, siehe Entscheidungslog E09).
@@ -87,16 +93,16 @@ Kennzahlen: 1.416 belastbar, Label 1 bei 704 Häusern, Label 0 bei 712.
 ## 5. Merkmaltabelle `merkmale_so.csv`
 
 Entsteht in Schritt 3 (`03_merkmale_so.py`), eine Zeile je Standort mit nur den gewählten Merkmalen.
-Ablage: `data/processed/merkmale_so.csv` (nicht im Repo). 2310 Zeilen.
+Ablage: `data/processed/merkmale_so.csv` (nicht im Repo). 2.310 Zeilen.
 
 | Spalte | Bedeutung | Typ | Kommentar |
 |---|---|---|---|
 | `SO.QBID` | Standort-ID (eindeutig)| Text | Schlüssel zu allen anderen Tabellen |
 | `betten` | Anzahl Betten pro Standort | Integer | 97 Standorte haben 0 Betten |
-| `uni` | Uniklinik Ja=1 Nein=0 | 0/1 | 111 Ja, 2.199 Nein |
+| `uni` | Uniklinik Ja=1 Nein=0 | 0/1 | 111 Ja, 2.199 Nein (unter den 1.416 Häusern mit Label: 78 Ja) |
 | `betten_gueltig` | Betten größer als 0 | True/False | Markiert die 97 Nullwerte, damit sie schnell filterbar sind |
 | `traeger_art` | Träger: privat / freigemeinnützig / öffentlich | Text | 30 Standorte ohne Angabe (leer). "Kirchlich" steckt in freigemeinnützig |
-| `bundesland` | zugehöriges Bundesland des Standorts | Text | 16 Werte
+| `bundesland` | zugehöriges Bundesland des Standorts | Text | 16 Werte |
 | `kreis` | Kreis des Standorts, mit Zusatz in Klammern | Text | z. B. "Ostholstein (Kreis)" |
 | `stadt_land` | Stadt oder Land | Text | Aus dem Klammerzusatz bei `kreis` abgeleitet: Kreisfreie Stadt und Stadtkreis = Stadt (753), Landkreis und Kreis = Land (1.557) |
 | `latitude` | Breitengrad | Zahl | Aus Dezimalkomma umgewandelt, alle in Deutschland |
@@ -204,13 +210,44 @@ Es fehlt nur `fb_quote_nachweis` bei 46 Standorten (kein fälliger Nachweis).
 
 Einschränkung: Die Standorte mit Label sind größer als die ohne (Betten-Median 230 gegen 36).
 
-## Bekannte Datenprobleme (bisher)
+## 9. Abgeleitete Größen in den Auswertungs-Notebooks (nicht in der Pipeline)
 
-- Rohtabelle enthält Duplikate: 417.799 Zeilen werden zu 164.023 (siehe E03).
-- Von 2.310 Standorten haben 489 keine bewertbaren QI und damit keine Zielgröße (1.821 haben sie).
-- Weitere Probleme bei `SO` (Betten = 0, fehlende Trägerangaben, Dezimalkomma bei Koordinaten) und der
-  Personalliste sind erkannt, aber noch nicht bereinigt.
-- `QS.Fortbildung`: Die Quote hat einen starken Deckeneffekt (1.291 von 2.125 Häusern bei 1,0) und bei kleinen Nennern (Median 2 bis 3 Personen) nur grobe Stufen. 185 Häuser haben keine fälligen Nachweise und damit keine Quote.
+Die Analysetabelle und die Pipeline bleiben für die Notebooks unverändert (E22). Die folgenden Größen werden erst im jeweiligen Notebook berechnet.
+
+| Größe | Bedeutung | Notebook |
+|---|---|---|
+| `ind` | Nummer des Indikators, erstes Wort von `QSQI.Indikator` | 03, 04 |
+| `lb` | Kürzel des Leistungsbereichs, erstes Wort von `QSQI.Leistungsbereich` | 03, 04 |
+| Bereichs-Quote | Anteil auffälliger QI-Ergebnisse (H, A, U) an den bewertbaren in einem Leistungsbereich, über alle Häuser (Gesamt-Quote aller QI: 6,4 %) | 03 |
+| Erwartete Haus-Quote | Mittel der Quoten der übrigen Häuser bei den Indikatoren eines Hauses. In den Korrelationsanalysen „leave-one-out“, im Modell nur aus den Trainingshäusern (E22) | 03, 04 |
+| Abweichung | tatsächliche minus erwartete Haus-Quote | 03 |
+| Merkmalsspalten fürs Modell | 26 Spalten aus den 8 Merkmalen (4 Zahlen-Merkmale, Uni, Stadt/Land, 4 Trägerarten einschließlich „unbekannt“, 16 Bundesländer). Keine Spalte aus der Zielberechnung. | 02, 04 |
+
+Begriffe: **Haus-Quote** = `quote_auffaellig` (Anteil auffälliger QI an den bewertbaren QI eines Standorts, Median 0,0571). Sie ist die Zielgröße und nicht zu verwechseln mit der Bereichs-Quote oder der Fortbildungsquote.
+
+Zusätzliche Datei: `295 Standort-IDs_fuer_Philip.csv` in `data/processed/`, die Teststandorte der Team-Aufteilung (E21).
+
+## 10. Ergebnisdateien
+
+| Datei | Inhalt |
+|---|---|
+| `analyse/philipp/01_deskriptive_analyse.ipynb` | zehn Abbildungen, p-Werte, Prüfungen zu Uniklinik und Bundesland |
+| `analyse/philipp/02_entscheidungsbaum.ipynb` | Entscheidungsbaum, Random Forest, Kennzahlen, Kreuzvalidierung |
+| `analyse/philipp/03_fachbereich.ipynb` | Leistungsbereiche, erwartete Haus-Quote, Abweichung (Abbildung 11) |
+| `analyse/philipp/04_fachbereich_modell.ipynb` | Modell mit Fachprofil-Merkmalen, Leck-Kontrolle |
+| `reports/befund.md`, `reports/befund_modell.md`, `reports/befund_fachbereich.md` | Befunde zu den Notebooks |
+| `reports/abbildungen/` | Abbildungen 01 bis 11 |
+
+## Bekannte Datenprobleme
+
+- Rohtabelle enthält Duplikate: 417.799 Zeilen werden zu 164.023 (siehe E03). Die Ursache ist nicht geprüft.
+- Von 2.310 Standorten haben 489 keine bewertbaren QI und damit keine Zielgröße (1.821 haben sie). 405 davon haben zu wenige (unter 5) und werden nicht belastbar markiert, es bleiben 1.416 mit Label.
+- Die Standorte mit Label sind deutlich größer als die ohne (Betten-Median 230 gegen 36). Die Ergebnisse gelten für mittlere und große Häuser.
+- Behandelt, siehe Entscheidungslog: Betten = 0 (E10, E18), fehlende Trägerangaben (E12, E18), Dezimalkomma bei Koordinaten (E13), leere Quoten (E14, E20), Personalarten (E16, E17).
+- Code H wird nur in 6 von 16 Ländern vergeben. Das beeinflusst Label und Bundesland-Merkmal gleichzeitig (E19).
+- Die N-Zeilen sind gemischt (siehe Abschnitt 3). Bei 90 von 190 Indikatoren ist der Referenzbereich relativ (Perzentil).
+- Kleine Nenner: Bei Häusern mit genau 5 bewertbaren QI springt die Haus-Quote in 20-%-Schritten (107 Häuser), 78 Häuser (11 % der Label-1-Häuser) liegen nur wegen eines einzigen auffälligen QI in Label 1.
+- `QS.Fortbildung`: Die Quote hat einen starken Deckeneffekt (1.291 von 2.125 Häusern bei 1,0) und bei kleinen Nennern (Median 2 bis 3 Personen) nur grobe Stufen. 185 Häuser haben keine fälligen Nachweise und damit keine Quote (46 davon mit Label).
 - `SO.Personalliste`: Long-Format mit über 80 Personalarten. Zeilen mit "(ohne FA-Zuordnung)" sind Teilmengen der Hauptzeilen und dürfen nicht addiert werden.
 - `SO.Personalliste`: Belegärzte sind Köpfe (alle Werte ganzzahlig), alle übrigen Arten Vollkräfte. Beides darf nicht addiert werden.
 - `SO.Personalliste`: Bei 41 Häusern gibt es 0 angestellte Ärzte, davon 29 mit Belegärzten (Belegkliniken).
