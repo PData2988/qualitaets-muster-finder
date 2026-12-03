@@ -8,7 +8,6 @@ SEITEN = [
     "uebersicht",
     "vergleiche",
     "aehnliche_haeuser",
-    "risiko_rechner",
 ]
 
 
