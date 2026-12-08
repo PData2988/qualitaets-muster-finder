@@ -84,4 +84,4 @@ Ihr Modell ist ein regelbasierter Risikowert in Power BI und nicht aus den Daten
 
 ## 6. Fazit
 
-Der Entscheidungsbaum bestätigt den Befund der deskriptiven Analyse: **Die erfassten Merkmale tragen kaum etwas zur Unterscheidung von Häusern mit vielen und wenigen Auffälligkeiten bei.** Weder ein flacher Baum noch ein Random Forest kommen über das Niveau des Zufalls hinaus. Das ist ein gültiges Ergebnis und kein Fehler der Methode. Ein Risikorechner würde mehr versprechen, als die Daten hergeben, und sollte deshalb nur als Demonstration mit klarem Hinweis gezeigt werden.
+Der Entscheidungsbaum bestätigt den Befund der deskriptiven Analyse: **Die erfassten Merkmale tragen kaum etwas zur Unterscheidung von Häusern mit vielen und wenigen Auffälligkeiten bei.** Weder ein flacher Baum noch ein Random Forest kommen über das Niveau des Zufalls hinaus. Ein Risikorechner würde mehr versprechen, als die Daten hergeben.

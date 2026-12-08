@@ -66,10 +66,4 @@ Spearman-Werte nahe 0 heißen: kein Zusammenhang. Alle Werte hier liegen unter 0
 
 ## 6. Fazit
 
-Mit den vorhandenen Merkmalen lassen sich Häuser mit vielen und wenigen Auffälligkeiten **kaum auseinanderhalten**. Das ist ein gültiges Ergebnis. Die Merkmale tragen für ein Vorhersagemodell wenig, am ehesten noch Uniklinik und Bundesland, und beide sind mit Vorsicht zu behandeln.
-
-## 7. Offene Punkte
-
-- **H-Code:** Das Team hat entschieden, H in der Zielgröße zu behalten (Betreuung lässt freie Hand). Die Auswirkung (Abschnitt 4) bleibt als bekannte Einschränkung dokumentiert.
-- Prüfen, ob die Ergebnisse bei den anderen Gruppenmitgliedern ähnlich aussehen.
-- Umgang mit fehlender Fortbildungsquote für die Modellierung festlegen.
+Mit den vorhandenen Merkmalen lassen sich Häuser mit vielen und wenigen Auffälligkeiten **kaum auseinanderhalten**. Die Merkmale tragen für ein Vorhersagemodell wenig, am ehesten noch Uniklinik und Bundesland, und beide sind mit Vorsicht zu behandeln.
